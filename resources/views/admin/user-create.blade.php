@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="flex justify-center items-center min-h-screen  p-6">
         <div class="w-full max-w-md bg-white shadow-lg rounded-xl p-8">
-            
+
             <div class="flex flex-col items-center mb-6">
                 <x-authentication-card-logo class="w-20 h-20" />
                 <h2 class="text-2xl font-bold text-gray-800 mt-4">Tambah Akun Baru</h2>
@@ -32,6 +32,10 @@
                     <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" />
                     <x-input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" required autocomplete="new-password" />
                 </div>
+                <div class="mb-4">
+                    <x-label for="nomor" value="{{ __('Nomor Telepon') }}" />
+                    <x-input id="nomor" class="block mt-1 w-full" type="text" name="nomor" :value="old('nomor')" required autocomplete="tel" placeholder="Contoh: 081234567890" />
+                </div>
 
                 <div class="mb-4">
                     <x-label for="role" value="{{ __('Register as') }}" />
@@ -48,8 +52,8 @@
                             <x-checkbox name="terms" id="terms" required />
                             <div class="ms-2 text-sm text-gray-600">
                                 {!! __('I agree to the :terms_of_service and :privacy_policy', [
-                                    'terms_of_service' => '<a target="_blank" href="'.route('terms.show').'" class="underline text-indigo-600 hover:text-indigo-800">'.__('Terms of Service').'</a>',
-                                    'privacy_policy' => '<a target="_blank" href="'.route('policy.show').'" class="underline text-indigo-600 hover:text-indigo-800">'.__('Privacy Policy').'</a>',
+                                'terms_of_service' => '<a target="_blank" href="'.route('terms.show').'" class="underline text-indigo-600 hover:text-indigo-800">'.__('Terms of Service').'</a>',
+                                'privacy_policy' => '<a target="_blank" href="'.route('policy.show').'" class="underline text-indigo-600 hover:text-indigo-800">'.__('Privacy Policy').'</a>',
                                 ]) !!}
                             </div>
                         </div>

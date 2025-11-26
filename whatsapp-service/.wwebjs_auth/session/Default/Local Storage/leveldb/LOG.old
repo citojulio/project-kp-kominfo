@@ -1,0 +1,6 @@
+2025/11/18-12:21:48.939 29d0 Reusing MANIFEST C:\xampp\htdocs\project-kp-kominfo\whatsapp-service\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
+2025/11/18-12:21:48.945 29d0 Recovering log #10
+2025/11/18-12:21:48.947 29d0 Reusing old log C:\xampp\htdocs\project-kp-kominfo\whatsapp-service\.wwebjs_auth\session\Default\Local Storage\leveldb/000010.log 
+2025/11/18-12:58:24.292 4044 Level-0 table #14: started
+2025/11/18-12:58:24.313 4044 Level-0 table #14: 19647 bytes OK
+2025/11/18-12:58:24.333 4044 Delete type=0 #10

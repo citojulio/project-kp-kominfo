@@ -158,6 +158,10 @@
                     <x-input id="email" class="block text-black mt-1 w-full" type="email" name="email"
                         :value="old('email')" required autocomplete="username" />
                 </div>
+                <div class="mb-4">
+                    <x-label for="nomor" value="{{ __('Nomor Telepon') }}" />
+                    <x-input id="nomor" class="block text-black mt-1 w-full" type="text" name="nomor" :value="old('nomor')" required autocomplete="tel" placeholder="Contoh: 6281234567890" />
+                </div>
 
                 <!-- Password -->
                 <div class="mb-4">

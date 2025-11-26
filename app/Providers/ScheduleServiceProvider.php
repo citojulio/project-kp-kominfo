@@ -9,8 +9,8 @@ class ScheduleServiceProvider extends ServiceProvider
 {
     public function boot(Schedule $schedule): void
     {
-        // Jadwalkan command kamu di sini
-        $schedule->command('reminder:whatsapp')->everyMinute();
+        // Menjalankan command setiap jam 08:00 pagi
+    $schedule->command('reminder:whatsapp')->dailyAt('08:00');
     }
 }
 

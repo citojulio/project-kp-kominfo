@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -12,30 +11,22 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    use HasApiTokens;
-
-    /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory;
-    use HasProfilePhoto;
-    use Notifiable;
-    use TwoFactorAuthenticatable;
+    use HasApiTokens, HasFactory, HasProfilePhoto, Notifiable, TwoFactorAuthenticatable;
 
     /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
+     * Kolom yang bisa diisi massal
      */
     protected $fillable = [
         'name',
         'email',
         'password',
         'role',
+        'nomor',          // pastikan ini sesuai nama kolom di DB (kalau pakai phone_number ubah juga di controller)
+        'is_verified',    // tambahkan ini jika belum ada
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
+     * Kolom yang disembunyikan
      */
     protected $hidden = [
         'password',
@@ -45,18 +36,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * The accessors to append to the model's array form.
-     *
-     * @var array<int, string>
-     */
-    protected $appends = [
-        'profile_photo_url',
-    ];
-
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
+     * Kolom cast otomatis
      */
     protected function casts(): array
     {
@@ -65,8 +45,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    public function user()
+
+    /**
+     * Relasi ke model OTP
+     */
+    public function otps()
     {
-        return $this->belongsTo(User::class);
+        return $this->hasMany(\App\Models\Otp::class);
     }
 }
