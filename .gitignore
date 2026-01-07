@@ -45,3 +45,5 @@ build/
 # Homestead
 Homestead.json
 Homestead.yaml
+
+.local-chromium/
