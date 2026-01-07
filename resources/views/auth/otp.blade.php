@@ -1,6 +1,6 @@
 <x-guest-layout>
-    <div class="flex min-h-screen items-center justify-center bg-gray-100">
-        <div class="w-full max-w-md bg-white rounded-3xl shadow-lg p-10">
+    <div class="flex min-h-screen items-center justify-center bg-gray-100 px-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-lg p-10 animate-fadeIn">
 
             {{-- Logo --}}
             <div class="flex justify-center mb-6">
@@ -8,51 +8,49 @@
             </div>
 
             {{-- Header --}}
-            <div class="text-center mb-8">
+            <div class="text-center mb-6">
                 <h2 class="text-2xl font-extrabold text-gray-800">Verifikasi OTP</h2>
                 <p class="text-gray-500 mt-2 text-sm">Masukkan kode OTP yang dikirim ke WhatsApp kamu.</p>
             </div>
 
             {{-- Status --}}
             @if(session('status'))
-                <div class="mb-4 text-green-700 bg-green-100 border border-green-300 rounded-lg p-3 text-sm animate-fadeIn">
-                    {{ session('status') }}
-                </div>
+            <div class="mb-4 text-green-700 bg-green-100 border border-green-300 rounded-lg p-3 text-sm">
+                {{ session('status') }}
+            </div>
             @endif
 
-            {{-- Error --}}
-            @if($errors->any())
-                <div class="mb-4 text-red-700 bg-red-100 border border-red-300 rounded-lg p-3 text-sm">
-                    <ul class="list-disc list-inside">
-                        @foreach($errors->all() as $error)
-                            <li>
-                                @if($error === 'The otp code field is required.')
-                                    Kode OTP wajib diisi.
-                                @elseif($error === 'The otp code must be 6 digits.')
-                                    Kode OTP harus terdiri dari 6 angka.
-                                @elseif($error === 'Kode OTP salah atau sudah kadaluarsa.')
-                                    Kode OTP salah atau sudah kedaluwarsa.
-                                @else
-                                    {{ $error }}
-                                @endif
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
+            {{-- Global Error --}}
+            @if($errors->has('otp_code'))
+            <div class="mb-4 text-red-700 bg-red-100 border border-red-300 rounded-lg p-3 text-sm">
+                {{ $errors->first('otp_code') }}
+            </div>
             @endif
 
             {{-- OTP Form --}}
             <form method="POST" action="{{ route('otp.verify') }}" class="space-y-6">
                 @csrf
                 <div>
-                    <label for="otp_code" class="block text-sm font-medium text-gray-700 mb-2">Kode OTP</label>
-                    <input id="otp_code" name="otp_code" type="text" maxlength="6" required
-                        class="block w-full p-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200"
-                        placeholder="XXXXXX">
+                    <label for="otp_code" class="block text-sm font-medium text-gray-700 mb-2">
+                        Kode OTP
+                    </label>
+                    <input id="otp_code"
+                           name="otp_code"
+                           type="text"
+                           inputmode="numeric"
+                           maxlength="6"
+                           pattern="[0-9]*"
+                           value="{{ old('otp_code') }}"
+                           required
+                           class="block w-full p-3 rounded-xl border @error('otp_code') border-red-400 @else border-gray-300 @enderror
+                                    focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200"
+                           placeholder="123456">
+                    <p class="text-xs text-gray-500 mt-1">*Hanya angka, maksimal 6 digit</p>
                 </div>
 
                 <button type="submit"
-                    class="w-full py-3 text-white font-semibold rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700 hover:opacity-90 hover:scale-[1.02] transition duration-300 shadow-lg">
+                    class="w-full py-3 text-white font-semibold rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700
+                           hover:opacity-90 hover:scale-[1.02] transition duration-300 shadow-lg">
                     Verifikasi OTP
                 </button>
             </form>
@@ -66,17 +64,18 @@
                     </button>
                 </form>
             </div>
+
         </div>
     </div>
 
-    {{-- Animasi fade in --}}
+    {{-- Animasi Fade --}}
     <style>
         @keyframes fadeIn {
-            0% { opacity: 0; transform: translateY(10px); }
-            100% { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .animate-fadeIn {
-            animation: fadeIn 0.5s ease-out;
+            animation: fadeIn .4s ease-out;
         }
     </style>
 </x-guest-layout>

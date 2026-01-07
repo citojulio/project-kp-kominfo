@@ -1,3 +1,18 @@
-2025/11/18-13:02:40.879 5488 Reusing MANIFEST C:\xampp\htdocs\project-kp-kominfo\whatsapp-service\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
-2025/11/18-13:02:40.884 5488 Recovering log #13
-2025/11/18-13:02:40.886 5488 Reusing old log C:\xampp\htdocs\project-kp-kominfo\whatsapp-service\.wwebjs_auth\session\Default\Local Storage\leveldb/000013.log 
+2026/01/06-19:38:26.239 2b08 Reusing MANIFEST C:\MATKUL TELYU\CAPSTONE\project-kp-kominfo\whatsapp-service\.wwebjs_auth\session\Default\Local Storage\leveldb/MANIFEST-000001
+2026/01/06-19:38:26.301 2b08 Recovering log #49
+2026/01/06-19:38:26.305 2b08 Reusing old log C:\MATKUL TELYU\CAPSTONE\project-kp-kominfo\whatsapp-service\.wwebjs_auth\session\Default\Local Storage\leveldb/000049.log 
+2026/01/06-19:50:34.576 60e0 Level-0 table #53: started
+2026/01/06-19:50:34.617 60e0 Level-0 table #53: 13581 bytes OK
+2026/01/06-19:50:34.635 60e0 Delete type=0 #49
+2026/01/06-20:33:59.809 2b08 Level-0 table #55: started
+2026/01/06-20:33:59.832 2b08 Level-0 table #55: 12749 bytes OK
+2026/01/06-20:33:59.837 2b08 Delete type=0 #52
+2026/01/06-20:33:59.849 2b08 Compacting 4@0 + 1@1 files
+2026/01/06-20:33:59.862 2b08 Generated table #56@0: 373 keys, 24386 bytes
+2026/01/06-20:33:59.862 2b08 Compacted 4@0 + 1@1 files => 24386 bytes
+2026/01/06-20:33:59.863 2b08 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/01/06-20:33:59.865 2b08 Delete type=2 #45
+2026/01/06-20:33:59.865 2b08 Delete type=2 #47
+2026/01/06-20:33:59.865 2b08 Delete type=2 #50
+2026/01/06-20:33:59.866 2b08 Delete type=2 #53
+2026/01/06-20:33:59.866 2b08 Delete type=2 #55

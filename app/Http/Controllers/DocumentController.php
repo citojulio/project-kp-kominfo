@@ -63,7 +63,7 @@ public function index()
     ));
 }
 
-    
+
 public function adminIndex()
 {
     // Ambil 10 dokumen terbaru
@@ -88,7 +88,7 @@ public function adminIndex()
         return view('documents.create');
     }
 
-    public function store(Request $request)
+   public function store(Request $request)
     {
         $request->validate([
             'nama_dokumen'                  => 'required|string|max:255',
@@ -112,6 +112,11 @@ public function adminIndex()
             'upload_dokumen'                => $filePath,
             'nama_pic'                      => implode(', ', $request->nama_pic),
             'nomor_pic'                     => implode(', ', $request->nomor_pic),
+
+            // --- INI BARIS YANG DITAMBAHKAN ---
+            'jabatan'                       => '-',
+            // ----------------------------------
+
             'tanggal_expired'               => $request->tanggal_expired,
             'diperingatkan_h'               => $request->diperingatkan_h,
             'ingatkan_setelah_kadaluwarsa'  => $request->ingatkan_setelah_kadaluwarsa,
@@ -198,7 +203,7 @@ public function adminIndex()
    public function destroy(Documents $document)
 {
     $user = Auth::user();
-    
+
     // Cek hak akses
     if ($user->role !== 'admin' && $document->user_id !== $user->id) {
         abort(403, 'Anda tidak memiliki izin untuk menghapus dokumen ini.');
@@ -211,8 +216,8 @@ public function adminIndex()
         'event' => 'hapus dokumen',
         'status_sebelumnya' => $document->status,
         'status_sekarang' => null,
-        'keterangan' => $user->role === 'admin' 
-            ? 'Dokumen dihapus oleh admin' 
+        'keterangan' => $user->role === 'admin'
+            ? 'Dokumen dihapus oleh admin'
             : 'Dokumen dihapus oleh user',
     ]);
 
@@ -225,9 +230,9 @@ public function adminIndex()
 
     // Redirect sesuai role
     if ($user->role === 'admin') {
-        return redirect()->route('admin.documents.index')->with('success', 'Dokumen berhasil dihapus.');
+        return redirect()->back()->with('success', 'Dokumen berhasil dihapus.');
     } else {
-        return redirect()->route('documents.tasks') ->with('success', 'Dokumen berhasil dihapus.');
+        return redirect()->route('documents.index')->with('success', 'Dokumen berhasil dihapus.');
     }
 }
 

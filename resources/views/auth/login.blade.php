@@ -57,7 +57,7 @@
                     </div>
                 @endif
 
-                {{-- Login Form --}}
+                {{-- Login Form (Email & Password -> WhatsApp OTP) --}}
                 <form method="POST" action="{{ route('login.post') }}" class="space-y-5">
                     @csrf
 
@@ -75,7 +75,7 @@
                             class="block w-full p-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 transition">
                     </div>
 
-                    {{-- Submit Button --}}
+                    {{-- Submit Button (OTP) --}}
                     <div class="flex flex-col gap-3 mt-6">
                         <button type="submit"
                             class="w-full text-center rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700 text-white py-3 font-semibold hover:opacity-90 transform hover:scale-[1.02] transition duration-300 shadow-lg">
@@ -83,6 +83,31 @@
                         </button>
                     </div>
                 </form>
+
+                <!-- Pemisah antara Login Tradisional dan OAuth -->
+                <div class="flex items-center my-5">
+                    <div class="flex-grow border-t border-gray-300"></div>
+                    <span class="flex-shrink mx-4 text-gray-500 text-sm">ATAU</span>
+                    <div class="flex-grow border-t border-gray-300"></div>
+                </div>
+
+                <!-- Tombol Login Google (OAuth) -->
+                <div class="mt-4">
+                    <a href="{{ route('socialite.redirect', 'google') }}"
+                       class="w-full flex items-center justify-center text-center rounded-xl bg-white border border-gray-300 text-gray-700 py-3 font-semibold hover:bg-gray-100 transition duration-300 shadow-sm">
+
+                        <!-- Ikon Google menggunakan SVG untuk Tailwind yang bersih -->
+                        <svg class="w-5 h-5 mr-3" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M43.611 20.083H42V20H24V28H36.444C35.278 31.861 32 34.611 27.556 34.611C21.667 34.611 16.889 29.833 16.889 24C16.889 18.167 21.667 13.389 27.556 13.389C30.889 13.389 33.389 14.778 35.111 16.389L37.778 13.722C34.333 10.5 30.056 8.889 27.556 8.889C18.667 8.889 11.222 15.611 11.222 24C11.222 32.389 18.667 39.111 27.556 39.111C36.444 39.111 43.611 32.389 43.611 24C43.611 23.333 43.556 22.722 43.444 22.111C43.333 21.5 43.278 20.889 43.278 20.278L43.611 20.083Z" fill="#FFC107"/>
+                            <path d="M16.889 24.001C16.889 25.112 17.056 26.167 17.333 27.112L11.722 31.445C10.778 29.834 10.222 27.945 10.222 26.001C10.222 22.056 11.667 18.445 13.833 15.612L16.889 24.001Z" fill="#FF3D00"/>
+                            <path d="M27.556 8.889C30.056 8.889 32.889 9.833 35.111 11.778L37.778 9.111C34.333 5.944 30.056 4.333 27.556 4.333C18.667 4.333 11.222 11.056 11.222 19.389C11.222 20.833 11.5 22.222 12.056 23.556L14.722 26.222C14.056 25.111 13.722 23.889 13.722 22.611C13.722 18.111 17.111 13.333 21.889 13.333C24.444 13.333 26.667 14.333 27.556 15.667L27.556 8.889Z" fill="#4CAF50"/>
+                            <path d="M24 28H36.444C36.222 28.5 36.111 29.056 36 29.611L36.444 34.611C32 34.611 27.556 30.611 27.556 24.889C27.556 24.111 27.667 23.333 27.889 22.611H24V28Z" fill="#1976D2"/>
+                        </svg>
+
+                        Login dengan Google
+                    </a>
+                </div>
+
             </div>
         </div>
     </div>

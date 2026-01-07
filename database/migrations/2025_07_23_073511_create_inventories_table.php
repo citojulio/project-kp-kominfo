@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('jenis_dokumen');
             $table->string('upload_dokumen'); // path/file dokumen
             $table->string('nama_pic');
-            $table->string('jabatan');
+            $table->string('jabatan')->nullable();
             $table->string('nomor_pic');
             $table->date('tanggal_expired')->nullable(); // tanggal expired dokumen
             $table->integer('diperingatkan_h')->nullable(); // H-berapa hari sebelum peringatan

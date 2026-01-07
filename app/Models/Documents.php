@@ -18,6 +18,7 @@ class Documents extends Model
         'upload_dokumen',
         'nama_pic',
         'nomor_pic',
+        'jabatan',
         'tanggal_expired',
         'diperingatkan_h',
         'user_id',

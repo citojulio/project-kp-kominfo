@@ -17,4 +17,4 @@ class WhatsappReminderController extends Controller
         Artisan::call('app:send-whatsapp-reminder');
         return response()->json(['status' => 'success', 'message' => 'Reminder dikirim!']);
     }
-}
+}  

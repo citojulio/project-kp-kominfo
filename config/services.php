@@ -2,6 +2,18 @@
 
 return [
 
+    /*
+    |--------------------------------------------------------------------------
+    | Third Party Services
+    |--------------------------------------------------------------------------
+    |
+    | This file is for storing the credentials for third party services such
+    | as Mailgun, Postmark, AWS and more. This file provides the de facto
+    | location for this type of information, allowing packages to have
+    | a conventional file to locate the various service credentials.
+    |
+    */
+
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
     ],
@@ -23,10 +35,17 @@ return [
         ],
     ],
 
-    // ✅ Tambahkan konfigurasi Wablas dengan nama yang konsisten
+    // ✅ Konfigurasi Wablas (Sudah ada sebelumnya)
     'wablas' => [
         'token' => env('WABLAS_API_KEY'),
         'url'   => env('WABLAS_API_URL', 'http://sby.wablas.com/api/send-message'),
+    ],
+
+    // ✅ TAMBAHAN BARU: Konfigurasi Google OAuth
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URI'),
     ],
 
 ];
